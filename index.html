@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Somnath Saha — Front-End Developer & Creative Designer</title>
+  <meta name="description" content="Somnath Saha — Front-End Developer, Web Designer, Photographer & Content Writer. Portfolio & resume." />
+
+  <style>
+    /* =========================
+       Theme variables & helpers
+       ========================= */
+    :root{
+      --bg-1: #0b0310;
+      --bg-2: #1a0030;
+      --accent: #b570ff;
+      --accent-2:#8b2fd6;
+      --muted: #bfc7d6;
+      --card: rgba(255,255,255,0.03);
+      --glass: rgba(255,255,255,0.03);
+      --maxw: 1120px;
+      --radius: 12px;
+      --shadow: 0 12px 30px rgba(11,3,16,0.6);
+      --glass-border: rgba(255,255,255,0.04);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, 'Roboto Mono', monospace;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial; color:var(--muted); background:linear-gradient(180deg,var(--bg-1),var(--bg-2)); -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;}
+    a{color:inherit}
+    img{display:block;max-width:100%}
+
+    /* =========================
+       Code rain canvas (behind)
+       ========================= */
+    #codeRain{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0.12;mix-blend-mode:screen}
+
+    /* Bengali SVG decorative overlay (subtle) */
+    .bengali-deco{
+      position:fixed; right: -6%; top: -8%; width:52vw; height:52vh; z-index:0; opacity:0.06;
+      background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600"><g fill="%23b570ff"><path d="M300 10c40 40 66 80 50 140-16 60-98 86-130 130-30 40 22 120 13 180-8 60-80 90-120 110-40 20-120 10-150-30-30-40-18-110 10-160 28-50 70-88 110-120 40-32 78-58 110-120 32-62 72-120 147-110z"/></g></svg>');
+      background-repeat:no-repeat;background-position:center center;background-size:contain; mix-blend-mode:overlay;
+    }
+
+    /* =========================
+       Layout container & sidebar
+       ========================= */
+    .wrap{max-width:var(--maxw);margin:28px auto;padding:28px;position:relative;z-index:1}
+    .floating-sidebar{
+      position:fixed; left:24px; top:24vh; width:220px; z-index:2;
+      background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+      border-radius:16px; padding:18px; box-shadow:var(--shadow); border:1px solid var(--glass-border);
+      backdrop-filter: blur(6px);
+      display:flex; flex-direction:column; gap:12px; align-items:center;
+    }
+    .floating-sidebar .avatar{
+      width:120px;height:120px;border-radius:999px;overflow:hidden;border:4px solid rgba(255,255,255,0.06);
+      box-shadow:0 10px 30px rgba(11,3,16,0.6);
+    }
+    .floating-sidebar .avatar img{width:100%;height:100%;object-fit:cover;display:block}
+
+    .floating-sidebar .name{font-weight:800;color:white;margin-top:6px;text-align:center}
+    .floating-sidebar .role{font-size:13px;color:var(--accent);font-weight:700;margin-top:4px}
+    .floating-sidebar .socials{margin-top:10px;display:flex;flex-direction:column;gap:8px;width:100%}
+    .social-btn{
+      display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      color:var(--muted);font-weight:700;text-decoration:none;border:1px solid rgba(255,255,255,0.03)
+    }
+    .social-btn svg{width:18px;height:18px;opacity:0.95}
+    .social-btn:hover{transform:translateX(6px);box-shadow:0 10px 30px rgba(139,47,214,0.18);color:white}
+
+    /* =========================
+       Page header (centered)
+       ========================= */
+    .header{
+      display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:36px 20px;border-radius:14px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border:1px solid rgba(255,255,255,0.03); box-shadow:0 12px 30px rgba(7,3,12,0.6);
+    }
+    .header .title{font-size:28px;color:white;font-weight:800;letter-spacing:0.2px}
+    .header .subtitle{color:var(--accent);font-weight:700}
+    .header .marquee{margin-top:8px;background:linear-gradient(90deg, rgba(139,47,214,0.06), rgba(181,112,255,0.02)); padding:6px 10px;border-radius:999px; display:inline-block}
+    .header .meta{color:var(--muted);font-size:14px;margin-top:10px}
+
+    /* =========================
+       Main grid content
+       ========================= */
+    .grid{display:grid;grid-template-columns: 1fr 360px; gap:22px; margin-top:22px}
+    @media (max-width:1080px){ .floating-sidebar{display:none} .grid{grid-template-columns:1fr} }
+
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border-radius:12px; padding:18px; border:1px solid rgba(255,255,255,0.03); box-shadow:0 8px 20px rgba(8,4,12,0.5)}
+    .card h2{margin:0 0 8px 0;color:var(--accent);font-size:18px}
+    .lead{color:var(--muted);line-height:1.6}
+
+    /* skills chips */
+    .skills{display:flex;flex-wrap:wrap;gap:10px}
+    .chip{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); color:var(--accent); padding:8px 12px;border-radius:999px;font-weight:700;border:1px solid rgba(139,47,214,0.06)}
+
+    /* projects */
+    .projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+    .project{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:10px;padding:12px;border:1px solid rgba(255,255,255,0.03)}
+    .project h3{color:white;margin-bottom:6px}
+    .project p{color:var(--muted);font-size:14px}
+
+    /* meme box */
+    .meme{margin-top:14px;padding:12px;border-radius:10px;border:1px dashed rgba(139,47,214,0.06);text-align:center;color:var(--accent);font-weight:700;background:linear-gradient(90deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02))}
+
+    /* sidebar content */
+    .sidebar .card{padding:14px}
+    .contact-list{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+    .contact-row{display:flex;gap:12px;align-items:center}
+    .contact-row strong{color:var(--accent);font-weight:800}
+    .live-loc{font-size:13px;color:var(--muted)}
+
+    /* footer */
+    footer{margin-top:28px;text-align:center;color:var(--muted);font-size:13px;padding-bottom:30px}
+
+    /* small responsive tweaks */
+    @media (max-width:680px){
+      .floating-sidebar{display:none}
+      .header{padding:24px}
+      .header .title{font-size:20px}
+    }
+
+    /* subtle transitions */
+    .card, .project, .social-btn, .chip{transition:all .18s ease}
+  </style>
+</head>
+<body>
+
+  <!-- Canvas for code rain (behind content) -->
+  <canvas id="codeRain" aria-hidden="true"></canvas>
+
+  <!-- Bengali decorative SVG overlay (subtle) -->
+  <div class="bengali-deco" aria-hidden="true"></div>
+
+  <!-- Floating sidebar (photo + socials) -->
+  <aside class="floating-sidebar" aria-label="Profile sidebar">
+    <div class="avatar">
+      <!-- Replace src with your real photo URL -->
+      <img id="profilePhoto" src="pp.jpg" alt="Somnath Saha">
+    </div>
+    <div class="name">Somnath Saha</div>
+    <div class="role">Front-End Developer</div>
+
+    <div class="socials" role="navigation" aria-label="Social links">
+      <a class="social-btn" href="mailto:sahasomnath079@gmail.com" title="Email">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 6.5L12 13L21 6.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Email
+      </a>
+
+      <a class="social-btn" href="https://www.instagram.com/somnath0?igsh=MWM0eWdseWk2MHNhbQ==" target="_blank" rel="noopener" title="Instagram">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M7 7h10v10H7z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        Instagram
+      </a>
+
+      <a class="social-btn" href="https://www.linkedin.com/in/somnath-saha-51a962205?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" rel="noopener" title="LinkedIn">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M4 4h16v16H4z" stroke="currentColor" stroke-width="1.6"/></svg>
+        LinkedIn
+      </a>
+
+      <a class="social-btn" href="https://github.com/somnath-0" target="_blank" rel="noopener" title="GitHub">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M3 12h18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        GitHub
+      </a>
+    </div>
+  </aside>
+
+  <!-- Page content -->
+  <div class="wrap" id="pageRoot" role="main">
+
+    <!-- Header (centered) -->
+    <header class="header" role="banner" aria-label="Intro">
+      <div class="title">Somnath Saha</div>
+      <div class="subtitle">Front-End Developer • Web Designer • Photographer • Content Writer</div>
+      <div class="marquee" aria-hidden="true">
+        <div style="white-space:nowrap;overflow:hidden;">
+          <span style="display:inline-block; padding-right:40px;" id="marqueeText">HTML • CSS • JavaScript • Responsive Design • QuickMart • Photography</span>
+        </div>
+      </div>
+      <div class="meta">Burdwan, West Bengal, India — fresh & eager to build real projects</div>
+      <!-- small spacing -->
+    </header>
+
+    <!-- Main grid -->
+    <div class="grid" role="region" aria-label="Portfolio content">
+
+      <!-- Left / main column -->
+      <div>
+
+        <!-- About -->
+        <section class="card" aria-labelledby="aboutHeading">
+          <h2 id="aboutHeading">About</h2>
+          <p class="lead">Hi — I’m <strong>Somnath</strong>. I build clean, mobile-first front-end experiences using HTML, CSS and JavaScript. My college project <em>QuickMart</em> is a Blinkit/Zepto-inspired grocery demo (product listing, search, cart). I also shoot photos and write short content — both help me create better visual and written interfaces.</p>
+        </section>
+
+        <!-- Skills -->
+        <section class="card" style="margin-top:16px" aria-labelledby="skillsHeading">
+          <h2 id="skillsHeading">Skills</h2>
+          <div class="skills" role="list">
+            <div class="chip" role="listitem">HTML</div>
+            <div class="chip" role="listitem">CSS (Flex / Grid)</div>
+            <div class="chip" role="listitem">JavaScript</div>
+            <div class="chip" role="listitem">Responsive Design</div>
+            <div class="chip" role="listitem">Git & GitHub</div>
+            <div class="chip" role="listitem">UI / UX Basics</div>
+            <div class="chip" role="listitem">Photography</div>
+            <div class="chip" role="listitem">Content Writing</div>
+          </div>
+        </section>
+
+        <!-- Projects -->
+        <section class="card" style="margin-top:16px" aria-labelledby="projectsHeading">
+          <h2 id="projectsHeading">Projects</h2>
+          <div class="projects-grid">
+            <article class="project" aria-labelledby="p1">
+              <img src="https://via.placeholder.com/800x450?text=QuickMart+Demo" alt="QuickMart demo screenshot">
+              <h3 id="p1">QuickMart — College E-commerce</h3>
+              <p class="muted" style="font-size:13px">HTML • CSS • JavaScript • localStorage</p>
+              <p>A mobile-first grocery demo with product listing, search and a simple cart. Focused on speed, accessibility, and clean code.</p>
+            </article>
+
+            <article class="project" aria-labelledby="p2">
+              <img src="https://via.placeholder.com/800x450?text=Photography+Gallery" alt="Photography gallery sample">
+              <h3 id="p2">Photography Portfolio</h3>
+              <p class="muted" style="font-size:13px">Composition • Color • Story</p>
+              <p>Selected photos inspired by Bengali life — street moments, portraits, and everyday color.</p>
+            </article>
+
+            <article class="project" aria-labelledby="p3">
+              <img src="https://via.placeholder.com/800x450?text=Content+Snippets" alt="Content snippets example">
+              <h3 id="p3">Microcopy & Social Content</h3>
+              <p class="muted" style="font-size:13px">Captions • Short articles</p>
+              <p>Short, punchy copy for product pages and social posts that aim to connect and convert.</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- Meme box (scrolls with page) -->
+        <div class="meme" aria-live="polite">
+          <div id="memeText">Did you try turning it off and on again?</div>
+        </div>
+
+      </div>
+
+      <!-- Right / sidebar column -->
+      <aside class="sidebar" aria-label="Contact sidebar">
+        <div class="card">
+          <h2>Contact & Social</h2>
+
+          <div class="email-box" style="margin-top:10px;align-items:flex-start">
+            <svg width="18" height="14" viewBox="0 0 24 24" fill="none" style="opacity:.95;margin-right:10px"><path d="M3 6.5L12 13L21 6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <div>
+              <div style="font-weight:800;color:var(--accent)">Email</div>
+              <a href="mailto:sahasomnath079@gmail.com" style="color:var(--muted);text-decoration:none;font-weight:700">sahasomnath079@gmail.com</a>
+            </div>
+          </div>
+
+          <div class="contact-list">
+            <div class="contact-row"><strong>Instagram:</strong> <a href="https://www.instagram.com/somnath0?igsh=MWM0eWdseWk2MHNhbQ==" target="_blank" style="margin-left:8px;color:var(--muted);text-decoration:none">@somnath0</a></div>
+            <div class="contact-row"><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/somnath-saha-51a962205?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" style="margin-left:8px;color:var(--muted);text-decoration:none">Profile</a></div>
+            <div class="contact-row"><strong>GitHub:</strong> <a href="https://github.com/somnath-0" target="_blank" style="margin-left:8px;color:var(--muted);text-decoration:none">somnath-0</a></div>
+            <div class="contact-row"><strong>Location:</strong> <span style="margin-left:8px;color:var(--muted)">Katwa, Purba Burdwan, West Bengal, India</span></div>
+          </div>
+
+          <div style="margin-top:12px">
+            <h3 style="margin:0 0 8px 0;color:var(--accent)">Education</h3>
+            <div class="muted"><strong>ITI COPA</strong> — 2024 - 2025</div>
+            <div style="height:8px"></div>
+            <div class="muted"><strong>B.A., University of Burdwan</strong> — 2017 - 2021</div>
+          </div>
+
+          <div style="margin-top:14px">
+            <h3 style="margin:0 0 8px 0;color:var(--accent)">Quick Facts</h3>
+            <div class="muted">Fresher • Open to freelance & part-time • Fast learner</div>
+          </div>
+
+          <div style="margin-top:14px">
+            <h3 style="margin:0 0 8px 0;color:var(--accent)">Live Location</h3>
+            <div id="locationBox" class="live-loc">Detecting location… (allow in browser)</div>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+
+    <footer>
+      <div style="font-weight:700;color:var(--accent)">Made with ❤ by Somnath Saha — Front-End Developer</div>
+      <div style="margin-top:6px;color:var(--muted)">© 2025 • HTML, CSS & JS</div>
+    </footer>
+  </div>
+
+  <!-- =========================
+    JavaScript: code-rain, memes, location, marquee
+    ========================= -->
+  <script>
+    /* ===== Apply subtle marquee animation for accessibility-friendly effect ===== */
+    (function marquee(){
+      const el = document.getElementById('marqueeText');
+      let pos=0;
+      function tick(){
+        pos = (pos+1) % (el.clientWidth + window.innerWidth);
+        el.style.transform = `translateX(-${pos}px)`;
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    })();
+
+    /* ===== Matrix-style code rain (soft purple) ===== */
+    (function codeRain(){
+      const canvas = document.getElementById('codeRain');
+      const ctx = canvas.getContext('2d');
+      let w = canvas.width = window.innerWidth;
+      let h = canvas.height = window.innerHeight;
+      const fontSize = 14;
+      let columns = Math.floor(w / fontSize);
+      let drops = Array.from({length:columns},()=>Math.random()*h/fontSize);
+      const symbols = '01{}[]()<>/;:varletconstfunctionifelsereturn+-*/#%'.split('');
+
+      function draw(){
+        // faint background fade
+        ctx.fillStyle = 'rgba(3,0,6,0.06)';
+        ctx.fillRect(0,0,w,h);
+
+        ctx.font = fontSize + 'px ' + (document.fonts ? 'monospace' : 'monospace');
+        for(let i=0;i<columns;i++){
+          const text = symbols[Math.floor(Math.random()*symbols.length)];
+          const x = i * fontSize;
+          const y = drops[i] * fontSize;
+          ctx.fillStyle = `rgba(181,112,255,${0.08 + Math.random()*0.25})`;
+          ctx.fillText(text, x, y);
+          if(y > h && Math.random() > 0.975) drops[i] = 0;
+          drops[i] += 0.9 + Math.random()*0.9;
+        }
+      }
+      let id = setInterval(draw, 60);
+      window.addEventListener('resize', ()=>{ w=canvas.width=window.innerWidth; h=canvas.height=window.innerHeight; columns = Math.floor(w / fontSize); drops = Array.from({length:columns},()=>Math.random()*h/fontSize); });
+    })();
+
+    /* ===== Meme quotes (cycles while scrolling) ===== */
+    (function memes(){
+      const quotes = [
+        
+      ];
+      const el = document.getElementById('memeText');
+      let idx = 0;
+      function show(){
+        el.style.opacity = 0;
+        setTimeout(()=>{ el.textContent = quotes[idx % quotes.length]; el.style.opacity = 1; idx++; }, 220);
+      }
+      show();
+      setInterval(show, 7000);
+    })();
+
+    /* ===== Live location (graceful fallback) ===== */
+    (function liveLocation(){
+      const box = document.getElementById('locationBox');
+      if(!navigator.geolocation){ box.textContent = 'Geolocation not supported.'; return; }
+      navigator.geolocation.getCurrentPosition(p=>{
+        box.textContent = `Lat: ${p.coords.latitude.toFixed(4)}, Lon: ${p.coords.longitude.toFixed(4)}`;
+      }, err=>{
+        box.textContent = 'Location access denied or unavailable.';
+      }, {timeout:7000});
+    })();
+
+    /* ===== Accessibility improvements: focus outlines for keyboard users ===== */
+    (function a11yFocus(){
+      function handleFirstTab(e){
+        if(e.key === 'Tab'){ document.documentElement.classList.add('user-is-tabbing'); window.removeEventListener('keydown', handleFirstTab); }
+      }
+      window.addEventListener('keydown', handleFirstTab);
+    })();
+  </script>
+</body>
+</html>
